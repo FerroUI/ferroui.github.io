@@ -7,9 +7,9 @@
 //                 once `version` is published.
 // previewVersion  the newest version on crates.io while the release is pending.
 window.FERROUI_SITE = {
-  version: "0.5.0",
+  version: "0.6.0",
   releasePending: false,
-  previewVersion: "0.4.0"
+  previewVersion: "0.5.0"
 };
 
 (function (site, root) {
