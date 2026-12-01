@@ -76,6 +76,7 @@
       </a>
       <nav class="nav" aria-label="Main" data-open="false">
         <ul class="nav-links" id="nav-links">
+          <li><a href="#whats-new">What's new</a></li>
           <li><a href="#declarative">Declarative UI</a></li>
           <li><a href="#xaml">XAML</a></li>
           <li><a href="#features">Features</a></li>
@@ -106,9 +107,9 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div>
-          <a class="pill" href="https://github.com/wieslawsoltes/FerroUI/blob/main/CHANGELOG.md">
+          <a class="pill" href="#whats-new">
             <span class="tag" data-version></span>
-            <span>What is new in the release</span>
+            <span>What's new in the release</span>
           </a>
           <h1 id="hero-title">Declarative, <span class="nowrap">cross-platform</span> UI in <span class="accent">Rust</span></h1>
           <p class="lead">
@@ -198,6 +199,94 @@ fn main() {
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- What is new -->
+    <section id="whats-new" aria-labelledby="whats-new-title">
+      <div class="wrap">
+        <div class="section-head rise">
+          <span class="eyebrow">Released on 1 December 2026</span>
+          <h2 id="whats-new-title">What's new in 0.6</h2>
+          <p>The largest release so far: 138 crates, a code editor, a typed declarative API, Vello without Skia, interactive 3D, and a framework that starts faster and ships smaller.</p>
+        </div>
+        <div class="features reveal-scope rise">
+          <article class="card reveal feature">
+            <div class="icon"><svg aria-hidden="true"><use href="#i-code"></use></svg></div>
+            <h3>A code editor</h3>
+            <p>A code editor control with TextMate grammars for syntax highlighting, folding and large documents.</p>
+            <div class="links"><a href="https://github.com/wieslawsoltes/FerroUI/blob/main/docs/porting/textmate-engine.md">TextMate engine</a></div>
+          </article>
+          <article class="card reveal feature">
+            <div class="icon"><svg aria-hidden="true"><use href="#i-rsx"></use></svg></div>
+            <h3>A typed declarative API</h3>
+            <p>The builders of <code>ferroui-view</code> take typed selectors, resources, routes, bindings and grid definitions, so the compiler catches what text used to hide.</p>
+            <div class="links"><a href="https://github.com/wieslawsoltes/FerroUI/blob/main/docs/declarative-ui.md">Declarative UI</a></div>
+          </article>
+          <article class="card reveal feature">
+            <div class="icon"><svg aria-hidden="true"><use href="#i-chip"></use></svg></div>
+            <h3>Vello without Skia</h3>
+            <p>Desktop applications and browser modules can leave Skia out and run on Vello alone; in a web page, more effects are drawn on the GPU.</p>
+            <div class="links"><a href="https://github.com/wieslawsoltes/FerroUI/blob/main/docs/porting/vello-backend.md">Vello backend</a></div>
+          </article>
+          <article class="card reveal feature">
+            <div class="icon"><svg aria-hidden="true"><use href="#i-play"></use></svg></div>
+            <h3>Interactive 3D</h3>
+            <p><code>Viewport3D</code> scenes are hit tested, and 3D elements receive pointer input and capture like any other element.</p>
+            <div class="links"><a href="https://github.com/wieslawsoltes/FerroUI/blob/main/docs/porting/media3d.md">3D</a></div>
+          </article>
+          <article class="card reveal feature">
+            <div class="icon"><svg aria-hidden="true"><use href="#i-themes"></use></svg></div>
+            <h3>High contrast</h3>
+            <p>Themes follow the high contrast setting of Windows and macOS, with the system colours.</p>
+            <div class="links"><a href="https://github.com/wieslawsoltes/FerroUI/blob/main/CHANGELOG.md">Changelog</a></div>
+          </article>
+          <article class="card reveal feature">
+            <div class="icon"><svg aria-hidden="true"><use href="#i-grid"></use></svg></div>
+            <h3>More WinUI</h3>
+            <p>30 more WinUI Gallery pages, <code>SwipeControl</code>, <code>Pivot</code>, and many more WinUI controls and members.</p>
+            <div class="links"><a href="https://ferroui.com/WinUIGallery/">WinUI Gallery</a></div>
+          </article>
+          <article class="card reveal feature">
+            <div class="icon"><svg aria-hidden="true"><use href="#i-layers"></use></svg></div>
+            <h3>A ribbon and a C ABI</h3>
+            <p>A ribbon control library for Rust and XAML, and a C ABI with generated bindings for using FerroUI from other languages. Both build from the repository.</p>
+            <div class="links"><a href="https://github.com/wieslawsoltes/FerroUI/blob/main/docs/c-abi.md">C ABI</a></div>
+          </article>
+          <article class="card reveal feature">
+            <div class="icon"><svg aria-hidden="true"><use href="#i-info"></use></svg></div>
+            <h3>Safer password fields</h3>
+            <p>A masked <code>TextBox</code> keeps its text away from accessibility caches, input methods, the browser and the clipboard.</p>
+            <div class="links"><a href="https://github.com/wieslawsoltes/FerroUI/security/advisories/GHSA-grfr-rvxp-m75w">Advisory</a></div>
+          </article>
+        </div>
+        <div class="samples-sub rise">
+          <h3>Faster and smaller</h3>
+          <p>Measured on macOS on Apple silicon, as the pull requests report them.</p>
+        </div>
+        <div class="status-grid reveal-scope rise">
+          <div class="card reveal status-item">
+            <h3><span class="dot cool" aria-hidden="true"></span>First paint: 814 ms to 137 ms</h3>
+            <p>The first start no longer waits for shaders: pipelines compile on a thread pool from a record of the last run, and Metal shader libraries are built ahead.</p>
+          </div>
+          <div class="card reveal status-item">
+            <h3><span class="dot cool" aria-hidden="true"></span>Faster start-up</h3>
+            <p>A simple window 217 to 186 ms, the Simple theme 288 to 250 ms, the Fluent theme 346 to 304 ms, the control catalog 636 to 614 ms.</p>
+          </div>
+          <div class="card reveal status-item">
+            <h3><span class="dot cool" aria-hidden="true"></span>Smaller binaries</h3>
+            <p>Hello world is 9.6 % smaller in release and 8.8 % in <code>dist</code>; a declarative application went from 30.5 MB to 23.1 MB.</p>
+          </div>
+          <div class="card reveal status-item">
+            <h3><span class="dot cool" aria-hidden="true"></span>A quicker core</h3>
+            <p>Property reads take about 30 % fewer instructions, panel measure and arrange is 15 to 21 % faster, and switching the theme variant costs half as much.</p>
+          </div>
+          <div class="card reveal status-item">
+            <h3><span class="dot cool" aria-hidden="true"></span>Less work per frame</h3>
+            <p>Skia skips the parts of a frame that did not change and records the rest on worker threads; Vulkan keeps two frames in flight.</p>
+          </div>
+        </div>
+        <p class="rise"><a href="https://ferroui.com/docs/0.6.0/releases/whats-new/">Read what's new in the documentation</a> or the <a href="https://github.com/wieslawsoltes/FerroUI/blob/main/CHANGELOG.md">full changelog</a>.</p>
       </div>
     </section>
 
@@ -1551,8 +1640,8 @@ cargo generate --git https://github.com/FerroUI/templates styles --name AppStyle
         </div>
         <div class="status-grid reveal-scope rise">
           <div class="card reveal status-item">
-            <h3><span class="dot cool" aria-hidden="true"></span>API within 0.5</h3>
-            <p>Within 0.5 the public API is kept; 0.6.0 may change it. The work towards the next version is published as previews, which may change any part of the public API.</p>
+            <h3><span class="dot cool" aria-hidden="true"></span>API within 0.6</h3>
+            <p>Within 0.6 the public API is kept; 0.7.0 may change it. The work towards the next version is published as previews, which may change any part of the public API.</p>
           </div>
           <div class="card reveal status-item">
             <h3><span class="dot cool" aria-hidden="true"></span>Declarative UI: phases 0 to 6 built</h3>
