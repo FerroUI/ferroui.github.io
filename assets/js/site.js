@@ -15,6 +15,10 @@
       }
     });
     document.querySelectorAll("[data-version]").forEach(function (el) { el.textContent = site.version; });
+    // A link into the documentation of the version (the plain href, the documentation root, is the fallback).
+    document.querySelectorAll("[data-version-href]").forEach(function (el) {
+      el.setAttribute("href", el.getAttribute("data-version-href").split("{{version}}").join(site.version));
+    });
     document.querySelectorAll("[data-preview-version]").forEach(function (el) { el.textContent = site.previewVersion; });
     document.querySelectorAll("[data-release-notice]").forEach(function (el) { el.hidden = !site.releasePending; });
   }
